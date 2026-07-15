@@ -1,0 +1,38 @@
+
+
+services:
+  simulator:
+    build:
+      context: ../simulator
+      dockerfile: Dockerfile
+    container_name: kronvel-simulator
+    restart: unless-stopped
+    ports:
+      - "9400:9400"
+    environment:
+      SIM_NODE_COUNT: ${SIM_NODE_COUNT:-6}
+      SIM_SCENARIO: ${SIM_SCENARIO:-normal}
+      SIM_METRICS_PORT: 9400
+      SIM_TICK_INTERVAL_SECONDS: ${SIM_TICK_INTERVAL_SECONDS:-2}
+    networks:
+      - kronvel-net
+
+  prometheus:
+    build:
+      context: ./prometheus
+      dockerfile: Dockerfile
+    container_name: kronvel-prometheus
+    restart: unless-stopped
+    depends_on:
+      - simulator
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    networks:
+      - kronvel-net
+
+networks:
+  kronvel-net:
+    driver: bridge
+
