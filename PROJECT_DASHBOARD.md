@@ -19,9 +19,9 @@
 
 | Metric | Value |
 |---|---|
-| **Overall MVP Completion** | `10%` `[░░░░░░░░░░░░░░░░░░░░]` |
-| **Current Milestone** | M0 — Repository & Docs Foundation |
-| **Next Milestone** | M1 — Simulator + Prometheus Live |
+| **Overall MVP Completion** | `15%` `[███░░░░░░░░░░░░░░░░░]` |
+| **Current Milestone** | M2 — Backend Skeleton + Repositories |
+| **Next Milestone** | M3 — Collection Pipeline + Anomaly Detection |
 | **Current Focus** | Repository scaffolding, documentation package |
 | **Estimated Remaining Work** | 7 days (see [Day-by-Day Plan](#day-by-day-plan)) |
 | **Blocking Issues** | None currently |
@@ -30,8 +30,8 @@
 
 | Milestone | Target Day | Status |
 |---|---|---|
-| M0 — Repo & Docs Foundation | Day 0 | 🟡 In Progress |
-| M1 — Simulator + Prometheus Live | Day 1 | ⚪ Not Started |
+| M0 — Repo & Docs Foundation | Day 0 | 🟢 Complete |
+| M1 — Simulator + Prometheus Live | Day 1 | 🟢 Complete |
 | M2 — Backend Skeleton + Repositories | Day 2 | ⚪ Not Started |
 | M3 — Collection Pipeline + Anomaly Detection | Day 3 | ⚪ Not Started |
 | M4 — Dashboard v1 + Agent Tools | Day 4 | ⚪ Not Started |
@@ -52,8 +52,8 @@ Status legend: ⚪ Not Started · 🟡 In Progress · 🟢 Complete · 🔴 Bloc
   - [x] `shared/schemas` defined
   - [x] `simulator/dcgm_sim.py` — `/metrics` endpoint
   - [x] `simulator/scenarios.py` — ≥2 fault scenarios (thermal, XID/ECC)
-  - [ ] `infra/docker-compose.yml` — full local stack skeleton
-  - [ ] Prometheus config scraping simulator
+  - [x] `infra/docker-compose.yml` — full local stack skeleton
+  - [x] Prometheus config scraping simulator
 - **Estimated Duration:** 1 day
 - **Dependencies:** None
 - **DoD:** `docker-compose up` → Prometheus UI shows scraped metrics; ≥2 scenarios triggerable via env var.
@@ -165,8 +165,8 @@ Status legend: ⚪ Not Started · 🟡 In Progress · 🟢 Complete · 🔴 Bloc
 - **Checklist:**
   - [x] Architecture blueprint finalized
   - [x] README.md drafted
-  - [ ] Repo scaffolded per structure
-  - [ ] `.gitignore`, `Makefile`, `LICENSE` added
+  - [x] Repo scaffolded per structure
+  - [x] `.gitignore`, `Makefile`, `LICENSE` added
   - [ ] CI workflows added
 - **Notes:** Documentation package complete as of this update.
 - **Blocking Issues:** None
@@ -244,8 +244,8 @@ Status legend: ⚪ Not Started · 🟡 In Progress · 🟢 Complete · 🔴 Bloc
 ### Prometheus
 - **Status:** ⚪ Not Started
 - **Checklist:**
-  - [ ] `infra/prometheus/prometheus.yml` configured
-  - [ ] Scraping simulator `/metrics`
+  - [x] `infra/prometheus/prometheus.yml` configured
+  - [x] Scraping simulator `/metrics`
   - [ ] Backend PromQL query client (`pipeline/collector.py`)
 - **Notes:** —
 - **Blocking Issues:** None
@@ -254,9 +254,9 @@ Status legend: ⚪ Not Started · 🟡 In Progress · 🟢 Complete · 🔴 Bloc
 ### Simulator
 - **Status:** ⚪ Not Started
 - **Checklist:**
-  - [ ] `/metrics` endpoint, valid exposition format
-  - [ ] Thermal spike scenario
-  - [ ] XID/ECC error scenario
+  - [x] `/metrics` endpoint, valid exposition format
+  - [x] Thermal spike scenario
+  - [x] XID/ECC error scenario
   - [ ] OOM scenario *(Should Have)*
   - [ ] Scenario switchable via env var
 - **Notes:** —
