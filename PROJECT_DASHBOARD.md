@@ -9,7 +9,7 @@
 | **Project** | Kronvel |
 | **Version** | v0.1.0-dev |
 | **Status** | 🚧 Active Development |
-| **Last Updated** | July 15, 2026 |
+| **Last Updated** | July 18, 2026 |
 | **Maintainer** | Kazi Akil Ahmed |
 | **License** | Kronvel Community License 1.0 (KCL-1.0) |
 
@@ -19,9 +19,9 @@
 
 | Metric | Value |
 |---|---|
-| **Overall MVP Completion** | `15%` `[███░░░░░░░░░░░░░░░░░]` |
-| **Current Milestone** | M2 — Backend Skeleton + Repositories |
-| **Next Milestone** | M3 — Collection Pipeline + Anomaly Detection |
+| **Overall MVP Completion** | `30%` `[██████░░░░░░░░░░░░░░]` |
+| **Current Milestone** | M3 — Collection Pipeline + Anomaly Detection |
+| **Next Milestone** | M4 — Dashboard v1 + Agent Tools |
 | **Current Focus** | Repository scaffolding, documentation package |
 | **Estimated Remaining Work** | 7 days (see [Day-by-Day Plan](#day-by-day-plan)) |
 | **Blocking Issues** | None currently |
@@ -32,7 +32,7 @@
 |---|---|---|
 | M0 — Repo & Docs Foundation | Day 0 | 🟢 Complete |
 | M1 — Simulator + Prometheus Live | Day 1 | 🟢 Complete |
-| M2 — Backend Skeleton + Repositories | Day 2 | ⚪ Not Started |
+| M2 — Backend Skeleton + Repositories | Day 2 | 🟢 Complete |
 | M3 — Collection Pipeline + Anomaly Detection | Day 3 | ⚪ Not Started |
 | M4 — Dashboard v1 + Agent Tools | Day 4 | ⚪ Not Started |
 | M5 — Copilot Agent Live | Day 5 | ⚪ Not Started |
@@ -63,12 +63,12 @@ Status legend: ⚪ Not Started · 🟡 In Progress · 🟢 Complete · 🔴 Bloc
 - **Goal:** FastAPI boots, connects to Redis + Postgres, repository interfaces implemented.
 - **Deliverables:** `core/config.py`, `repositories/`, `models/node.py`, `models/anomaly.py`, `/health` route.
 - **Tasks:**
-  - [ ] `core/config.py`, `core/exceptions.py`
-  - [ ] `repositories/base.py` (Protocol/ABC)
-  - [ ] `redis_repository.py`, `postgres_repository.py`
-  - [ ] `models/node.py`, `models/anomaly.py`
-  - [ ] `/health` route with live connectivity checks
-  - [ ] Unit tests for repository CRUD
+  - [x] `core/config.py`, `core/exceptions.py`
+  - [x] `repositories/base.py` (Protocol/ABC)
+  - [x] `redis_repository.py`, `postgres_repository.py`
+  - [x] `models/node.py`, `models/anomaly.py`
+  - [x] `/health` route with live connectivity checks
+  - [x] Unit tests for repository CRUD
 - **Estimated Duration:** 1 day
 - **Dependencies:** None (parallel-safe with Day 1)
 - **DoD:** `/health` returns 200 with Redis + Postgres checks; repository unit tests pass.
