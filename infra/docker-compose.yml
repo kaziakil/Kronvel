@@ -32,7 +32,68 @@ services:
     networks:
       - kronvel-net
 
+  redis:
+    image: redis:7-alpine
+    container_name: kronvel-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    networks:
+      - kronvel-net
+
+  postgres:
+    image: postgres:15-alpine
+    container_name: kronvel-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: kronvel
+      POSTGRES_PASSWORD: kronvel
+      POSTGRES_DB: kronvel
+    ports:
+      - "5432:5432"
+    volumes:
+      - kronvel-pg-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kronvel -d kronvel"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - kronvel-net
+
+  backend:
+    build:
+      context: ..
+      dockerfile: backend/Dockerfile
+    container_name: kronvel-backend
+    restart: unless-stopped
+    depends_on:
+      redis:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+      prometheus:
+        condition: service_started
+    ports:
+      - "8000:8000"
+    environment:
+      ENVIRONMENT: development
+      LOG_LEVEL: INFO
+      REDIS_URL: redis://redis:6379/0
+      DATABASE_URL: postgresql://kronvel:kronvel@postgres:5432/kronvel
+      PROMETHEUS_URL: http://prometheus:9090
+      DRY_RUN_DEFAULT: "true"
+    networks:
+      - kronvel-net
+
 networks:
   kronvel-net:
     driver: bridge
 
+volumes:
+  kronvel-pg-data:
