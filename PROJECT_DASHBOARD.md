@@ -9,7 +9,7 @@
 | **Project** | Kronvel |
 | **Version** | v0.1.0-dev |
 | **Status** | 🚧 Active Development |
-| **Last Updated** | July 18, 2026 |
+| **Last Updated** | July 20, 2026 |
 | **Maintainer** | Kazi Akil Ahmed |
 | **License** | Kronvel Community License 1.0 (KCL-1.0) |
 
@@ -19,9 +19,9 @@
 
 | Metric | Value |
 |---|---|
-| **Overall MVP Completion** | `30%` `[██████░░░░░░░░░░░░░░]` |
-| **Current Milestone** | M3 — Collection Pipeline + Anomaly Detection |
-| **Next Milestone** | M4 — Dashboard v1 + Agent Tools |
+| **Overall MVP Completion** | `45%` `[█████████░░░░░░░░░░░]` |
+| **Current Milestone** | M4 — Dashboard v1 + Agent Tools |
+| **Next Milestone** | M5 — Copilot Agent Live |
 | **Current Focus** | Repository scaffolding, documentation package |
 | **Estimated Remaining Work** | 7 days (see [Day-by-Day Plan](#day-by-day-plan)) |
 | **Blocking Issues** | None currently |
@@ -33,7 +33,7 @@
 | M0 — Repo & Docs Foundation | Day 0 | 🟢 Complete |
 | M1 — Simulator + Prometheus Live | Day 1 | 🟢 Complete |
 | M2 — Backend Skeleton + Repositories | Day 2 | 🟢 Complete |
-| M3 — Collection Pipeline + Anomaly Detection | Day 3 | ⚪ Not Started |
+| M3 — Collection Pipeline + Anomaly Detection | Day 3 | 🟢 Complete |
 | M4 — Dashboard v1 + Agent Tools | Day 4 | ⚪ Not Started |
 | M5 — Copilot Agent Live | Day 5 | ⚪ Not Started |
 | M6 — Closed-Loop Remediation + Audit Trail | Day 6 | ⚪ Not Started |
@@ -78,13 +78,13 @@ Status legend: ⚪ Not Started · 🟡 In Progress · 🟢 Complete · 🔴 Bloc
 - **Goal:** Metrics collected, feature-engineered, anomaly detected, persisted.
 - **Deliverables:** `pipeline/`, `ml/anomaly/`, `services/anomaly_service.py`, `/anomalies` route.
 - **Tasks:**
-  - [ ] `pipeline/collector.py`
-  - [ ] `pipeline/processor.py`
-  - [ ] `pipeline/worker.py` (APScheduler, single replica)
-  - [ ] `ml/anomaly/features.py` + `detector.py` (statistical baseline)
-  - [ ] `services/anomaly_service.py`
-  - [ ] `/anomalies` route
-  - [ ] Measure fault-to-detection latency
+  - [x] `pipeline/collector.py`
+  - [x] `pipeline/processor.py`
+  - [x] `pipeline/worker.py` (APScheduler, single replica)
+  - [x] `ml/anomaly/features.py` + `detector.py` (statistical baseline)
+  - [x] `services/anomaly_service.py`
+  - [x] `/anomalies` route
+  - [x] Measure fault-to-detection latency
 - **Estimated Duration:** 1 day
 - **Dependencies:** Day 1, Day 2
 - **DoD:** Injected fault → detected anomaly visible via `GET /anomalies` within one polling cycle.

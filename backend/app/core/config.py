@@ -24,6 +24,12 @@ class Settings(BaseSettings):
     # Prometheus (used starting Day 3)
     prometheus_url: str = "http://localhost:9090"
 
+    # Pipeline (Day 3+)
+    pipeline_poll_interval_seconds: int = 5
+    anomaly_temp_z_threshold: float = 3.0
+    anomaly_temp_absolute_threshold_c: float = 85.0
+    anomaly_temp_critical_threshold_c: float = 95.0
+
     # Remediation safety default (used starting Day 6, defined now so it's never forgotten later)
     dry_run_default: bool = True
 

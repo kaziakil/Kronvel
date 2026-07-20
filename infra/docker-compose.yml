@@ -87,6 +87,12 @@ services:
       REDIS_URL: redis://redis:6379/0
       DATABASE_URL: postgresql://kronvel:kronvel@postgres:5432/kronvel
       PROMETHEUS_URL: http://prometheus:9090
+
+      PIPELINE_POLL_INTERVAL_SECONDS: "5"
+      ANOMALY_TEMP_Z_THRESHOLD: "3.0"
+      ANOMALY_TEMP_ABSOLUTE_THRESHOLD_C: "85.0"
+      ANOMALY_TEMP_CRITICAL_THRESHOLD_C: "95.0"
+
       DRY_RUN_DEFAULT: "true"
     networks:
       - kronvel-net
