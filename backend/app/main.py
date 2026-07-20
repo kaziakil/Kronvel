@@ -4,10 +4,20 @@ from typing import AsyncIterator
 import redis.asyncio as aioredis
 from fastapi import FastAPI
 
-from app.api.routes import health
+from app.api.routes import anomaly, health
 from app.core.config import get_settings
 from app.core.logging import configure_logging
-from app.repositories.postgres_repository import init_pool
+from app.ml.anomaly.detector import AnomalyDetector
+from app.pipeline.collector import PrometheusCollector
+from app.pipeline.worker import CollectionWorker
+from app.repositories.postgres_repository import (
+    PostgresAnomalyRepository,
+    PostgresNodeRepository,
+    init_pool,
+)
+from app.repositories.redis_repository import RedisRepository
+from app.services.anomaly_service import AnomalyService
+from shared.schemas.node import NodeState
 
 settings = get_settings()
 configure_logging(settings.log_level)
@@ -17,6 +27,7 @@ configure_logging(settings.log_level)
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     redis_client = None
     pg_pool = None
+    worker = None
 
     try:
         redis_client = aioredis.from_url(settings.redis_url)
@@ -25,9 +36,47 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         app.state.redis_client = redis_client
         app.state.pg_pool = pg_pool
 
+        node_hot_state = RedisRepository(
+            redis_client,
+            NodeState,
+            namespace="node_state",
+        )
+
+        anomaly_repo = PostgresAnomalyRepository(pg_pool)
+        node_repo = PostgresNodeRepository(pg_pool)
+
+        collector = PrometheusCollector()
+
+        detector = AnomalyDetector(
+            temp_z_threshold=settings.anomaly_temp_z_threshold,
+            temp_absolute_threshold_c=settings.anomaly_temp_absolute_threshold_c,
+            temp_critical_threshold_c=settings.anomaly_temp_critical_threshold_c,
+        )
+
+        anomaly_service = AnomalyService(
+            collector=collector,
+            detector=detector,
+            anomaly_repo=anomaly_repo,
+            node_repo=node_repo,
+            node_hot_state=node_hot_state,
+        )
+
+        app.state.anomaly_service = anomaly_service
+
+        worker = CollectionWorker(
+            anomaly_service,
+            interval_seconds=settings.pipeline_poll_interval_seconds,
+        )
+        worker.start()
+
+        app.state.worker = worker
+
         yield
 
     finally:
+        if worker is not None:
+            worker.stop()
+
         if redis_client is not None:
             await redis_client.aclose()
 
@@ -42,6 +91,7 @@ app = FastAPI(
 )
 
 app.include_router(health.router)
+app.include_router(anomaly.router)
 
 
 @app.get("/")
@@ -50,4 +100,3 @@ async def root() -> dict[str, str]:
         "service": "kronvel-backend",
         "status": "ok",
     }
-

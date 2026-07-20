@@ -4,7 +4,11 @@ import asyncpg
 import redis.asyncio as aioredis
 from fastapi import Request
 
-from app.repositories.postgres_repository import PostgresAnomalyRepository, PostgresNodeRepository
+from app.repositories.postgres_repository import (
+    PostgresAnomalyRepository,
+    PostgresNodeRepository,
+)
+from app.services.anomaly_service import AnomalyService
 
 
 def get_redis_client(request: Request) -> aioredis.Redis:
@@ -22,3 +26,6 @@ def get_node_repository(request: Request) -> PostgresNodeRepository:
 def get_anomaly_repository(request: Request) -> PostgresAnomalyRepository:
     return PostgresAnomalyRepository(request.app.state.pg_pool)
 
+
+def get_anomaly_service(request: Request) -> AnomalyService:
+    return request.app.state.anomaly_service
