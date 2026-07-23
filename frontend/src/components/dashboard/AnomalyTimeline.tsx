@@ -2,6 +2,8 @@ import { getAnomalies } from "../../services/api"
 import { usePolling } from "../../hooks/usePolling"
 import { SeverityBadge } from "../shared/StatusBadge"
 
+import { formatDhakaTime } from "../../utils/time"
+
 export function AnomalyTimeline() {
   const { data: anomalies, error, loading } = usePolling(() => getAnomalies(), 3000)
 
@@ -23,7 +25,7 @@ export function AnomalyTimeline() {
             <span className="anomaly-item__node">{anomaly.node}</span>
             <span className="anomaly-item__description">{anomaly.description}</span>
             <span className="anomaly-item__time">
-              {new Date(anomaly.detected_at).toLocaleTimeString()}
+              {formatDhakaTime(anomaly.detected_at)}
             </span>
           </li>
         ))}
