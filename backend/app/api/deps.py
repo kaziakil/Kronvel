@@ -9,6 +9,7 @@ from app.repositories.postgres_repository import (
     PostgresNodeRepository,
 )
 from app.services.anomaly_service import AnomalyService
+from app.services.copilot_service import CopilotService
 
 
 def get_redis_client(request: Request) -> aioredis.Redis:
@@ -29,3 +30,8 @@ def get_anomaly_repository(request: Request) -> PostgresAnomalyRepository:
 
 def get_anomaly_service(request: Request) -> AnomalyService:
     return request.app.state.anomaly_service
+
+
+def get_copilot_service(request: Request) -> CopilotService:
+    return request.app.state.copilot_service
+

@@ -26,7 +26,15 @@ body {
   border-radius: 8px;
   padding: 20px;
   margin-bottom: 20px;
+
+  display: flex;
+  flex-direction: column;
 }
+
+.panel h2 {
+  flex-shrink: 0;
+}
+
 .panel--error { color: var(--critical); }
 .panel h2 { margin-top: 0; font-size: 1rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.05em; }
 
@@ -54,10 +62,22 @@ body {
 
 .badge { font-size: 0.75rem; font-weight: 600; }
 
-.anomaly-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.anomaly-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  max-height: 320px;
+  overflow-y: auto;
+}
+
 .anomaly-item {
   display: grid;
-  grid-template-columns: 70px 100px 1fr 80px;
+  grid-template-columns: 70px 100px 1fr 200px;
   gap: 12px;
   align-items: center;
   padding: 8px 12px;
@@ -68,3 +88,45 @@ body {
 .anomaly-item__node { color: var(--text-dim); font-family: monospace; }
 .anomaly-item__time { color: var(--text-dim); text-align: right; }
 .empty-state { color: var(--text-dim); font-style: italic; }
+
+.chat-log { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; max-height: 420px; overflow-y: auto; }
+.chat-turn { padding: 8px 12px; border-radius: 6px; background: var(--bg); font-size: 0.9rem; }
+.chat-turn--user { align-self: flex-end; background: #1a2634; }
+.chat-trace { font-size: 0.8rem; color: var(--text-dim); font-style: italic; }
+.chat-trace__item { padding: 2px 0; }
+.chat-input { display: flex; gap: 8px; }
+.chat-input input {
+  flex: 1;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 12px;
+  color: var(--text);
+}
+.chat-input button {
+  background: #2f81f7;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+.chat-input button:disabled { opacity: 0.6; cursor: default; }
+
+.chat-turn p {
+  margin: 0;
+}
+
+.chat-turn ul,
+.chat-turn ol {
+  margin: 8px 0;
+  padding-left: 20px;
+}
+
+.chat-turn li {
+  margin: 4px 0;
+}
+
+.chat-turn code {
+  font-family: monospace;
+}

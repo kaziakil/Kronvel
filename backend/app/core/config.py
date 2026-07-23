@@ -28,6 +28,10 @@ class Settings(BaseSettings):
     kube_config_path: str | None = None
     kube_in_cluster: bool = False
 
+# LLM provider (Day 5+)
+    openrouter_api_key: str = ""
+    openrouter_model: str = "openai/gpt-5-mini"
+
     # Pipeline (Day 3+)
     pipeline_poll_interval_seconds: int = 5
     anomaly_temp_z_threshold: float = 3.0

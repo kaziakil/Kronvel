@@ -9,7 +9,7 @@
 | **Project** | Kronvel |
 | **Version** | v0.1.0-dev |
 | **Status** | 🚧 Active Development |
-| **Last Updated** | July 20, 2026 |
+| **Last Updated** | July 24, 2026 |
 | **Maintainer** | Kazi Akil Ahmed |
 | **License** | Kronvel Community License 1.0 (KCL-1.0) |
 
@@ -19,11 +19,11 @@
 
 | Metric | Value |
 |---|---|
-| **Overall MVP Completion** | `60%` `[█████████████░░░░░░░]`
+| **Overall MVP Completion** | `75%` `[███████████████░░░░░]`
  |
 | **Current Milestone** | M5 — Copilot Agent Live |
-| **Next Milestone** | M5 — Copilot Agent Live |
-| **Current Focus** | M6 — Closed-Loop Remediation + Audit Trail |
+| **Next Milestone** | M6 — Closed-Loop Remediation + Audit Trail |
+| **Current Focus** | M7 — Deployed Demo-Ready MVP |
 | **Estimated Remaining Work** | 7 days (see [Day-by-Day Plan](#day-by-day-plan)) |
 | **Blocking Issues** | None currently |
 
@@ -36,7 +36,7 @@
 | M2 — Backend Skeleton + Repositories | Day 2 | 🟢 Complete |
 | M3 — Collection Pipeline + Anomaly Detection | Day 3 | 🟢 Complete |
 | M4 — Dashboard v1 + Agent Tools | Day 4 | 🟢 Complete |
-| M5 — Copilot Agent Live | Day 5 | ⚪ Not Started |
+| M5 — Copilot Agent Live | Day 5 | 🟢 Complete |
 | M6 — Closed-Loop Remediation + Audit Trail | Day 6 | ⚪ Not Started |
 | M7 — Deployed Demo-Ready MVP | Day 7 | ⚪ Not Started |
 
@@ -111,14 +111,14 @@ Status legend: ⚪ Not Started · 🟡 In Progress · 🟢 Complete · 🔴 Bloc
 - **Goal:** ReAct agent live, tool-calling, wrapped in policy/dry-run gate.
 - **Deliverables:** `prompts/`, `agents/copilot.py`, `agents/policy.py`, `services/copilot_service.py`, chat UI.
 - **Tasks:**
-  - [ ] `prompts/registry.py` + versioned templates
-  - [ ] `agents/provider.py`
-  - [ ] `agents/copilot.py` — ReAct loop, iteration cap + timeout
-  - [ ] `agents/policy.py` — risk classification
-  - [ ] `services/copilot_service.py`
-  - [ ] `/copilot/chat` SSE route
-  - [ ] `frontend/components/copilot/` chat UI
-  - [ ] SSE tested against real Vercel deploy
+  - [x] `prompts/registry.py` + versioned templates
+  - [x] `agents/provider.py`
+  - [x] `agents/copilot.py` — ReAct loop, iteration cap + timeout
+  - [x] `agents/policy.py` — risk classification
+  - [x] `services/copilot_service.py`
+  - [x] `/copilot/chat` SSE route
+  - [x] `frontend/components/copilot/` chat UI
+  - [x] SSE tested against real Vercel deploy
 - **Estimated Duration:** 1 day
 - **Dependencies:** Day 4
 - **DoD:** Chat UI answers "why is node-3 unhealthy" with tool-grounded, non-hallucinated response.
