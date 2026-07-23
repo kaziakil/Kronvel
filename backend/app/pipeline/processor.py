@@ -5,6 +5,7 @@ and "Kronvel's domain shape" — nothing downstream should ever see raw PromQL r
 """
 
 import logging
+from zoneinfo import ZoneInfo
 from datetime import datetime, timezone
 
 from shared.schemas.node import GPUMetric
@@ -43,6 +44,7 @@ def raw_to_gpu_metrics(raw: dict[str, list[dict]]) -> list[GPUMetric]:
                 timestamp = datetime.fromtimestamp(
                     float(series["value"][0]),
                     tz=timezone.utc,
+                    # tz=ZoneInfo("Asia/Dhaka"),
                 )
                 value = float(series["value"][1])
             except (KeyError, IndexError, TypeError, ValueError):
