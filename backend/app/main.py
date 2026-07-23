@@ -6,7 +6,21 @@ from typing import AsyncIterator
 import redis.asyncio as aioredis
 from fastapi import FastAPI
 
-from app.api.routes import anomaly, health
+from app.api.routes import anomaly, copilot, health
+
+import logging
+
+from app.agents.copilot import CopilotAgent
+from app.agents.policy import PolicyGate
+from app.agents.provider import LLMProvider
+from app.agents.tools.kubectl import KubectlTool
+from app.agents.tools.node_state import NodeStateTool
+from app.agents.tools.prometheus import PrometheusTool
+from app.models.copilot_session import ChatSession
+from app.services.copilot_service import CopilotService
+
+logger = logging.getLogger("kronvel.main")
+
 from app.core.config import get_settings
 from app.core.logging import configure_logging
 from app.ml.anomaly.detector import AnomalyDetector
@@ -65,6 +79,34 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
         app.state.anomaly_service = anomaly_service
 
+        prometheus_tool = PrometheusTool()
+        node_state_tool = NodeStateTool(fetch_nodes=app.state.anomaly_service.list_nodes)
+
+        try:
+            kubectl_tool = KubectlTool(
+                kubeconfig_path=settings.kube_config_path, in_cluster=settings.kube_in_cluster
+            )
+        except Exception:
+            logger.warning(
+                "kubectl tool unavailable — no reachable cluster configured. "
+                "Copilot will still answer read-only questions; kubectl_action is disabled."
+            )
+            kubectl_tool = None
+
+        policy_gate = PolicyGate()
+        llm_provider = LLMProvider()
+
+        copilot_agent = CopilotAgent(
+            provider=llm_provider,
+            prometheus_tool=prometheus_tool,
+            node_state_tool=node_state_tool,
+            kubectl_tool=kubectl_tool,
+            policy_gate=policy_gate,
+        )
+
+        session_repo = RedisRepository(app.state.redis_client, ChatSession, namespace="copilot_session")
+        app.state.copilot_service = CopilotService(agent=copilot_agent, session_repo=session_repo)
+
         worker = CollectionWorker(
             anomaly_service,
             interval_seconds=settings.pipeline_poll_interval_seconds,
@@ -94,16 +136,15 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-    ],
+    allow_origins=["http://localhost:5173"],
     allow_credentials=True,
-    allow_methods=["*"],
+    allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )
 
 app.include_router(health.router)
 app.include_router(anomaly.router)
+app.include_router(copilot.router)
 
 
 @app.get("/")
