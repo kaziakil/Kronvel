@@ -24,6 +24,10 @@ class Settings(BaseSettings):
     # Prometheus (used starting Day 3)
     prometheus_url: str = "http://localhost:9090"
 
+    # Kubernetes (Day 4+) — see SECURITY.md for the scoped ServiceAccount this must use
+    kube_config_path: str | None = None
+    kube_in_cluster: bool = False
+
     # Pipeline (Day 3+)
     pipeline_poll_interval_seconds: int = 5
     anomaly_temp_z_threshold: float = 3.0
