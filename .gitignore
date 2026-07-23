@@ -29,3 +29,4 @@ backend/app/ml/artifacts/*
 
 # Docker
 *.pid
+backend/kronvel-agent-kubeconfig.yaml

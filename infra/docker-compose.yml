@@ -97,6 +97,20 @@ services:
     networks:
       - kronvel-net
 
+  frontend:
+      build:
+        context: ../frontend
+        dockerfile: Dockerfile
+      container_name: kronvel-frontend
+      ports:
+        - "5173:5173"
+      environment:
+        VITE_API_BASE_URL: http://localhost:8000
+      depends_on:
+        - backend
+      networks:
+        - kronvel-net
+
 networks:
   kronvel-net:
     driver: bridge

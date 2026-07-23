@@ -19,10 +19,11 @@
 
 | Metric | Value |
 |---|---|
-| **Overall MVP Completion** | `45%` `[█████████░░░░░░░░░░░]` |
-| **Current Milestone** | M4 — Dashboard v1 + Agent Tools |
+| **Overall MVP Completion** | `60%` `[█████████████░░░░░░░]`
+ |
+| **Current Milestone** | M5 — Copilot Agent Live |
 | **Next Milestone** | M5 — Copilot Agent Live |
-| **Current Focus** | Repository scaffolding, documentation package |
+| **Current Focus** | M6 — Closed-Loop Remediation + Audit Trail |
 | **Estimated Remaining Work** | 7 days (see [Day-by-Day Plan](#day-by-day-plan)) |
 | **Blocking Issues** | None currently |
 
@@ -34,7 +35,7 @@
 | M1 — Simulator + Prometheus Live | Day 1 | 🟢 Complete |
 | M2 — Backend Skeleton + Repositories | Day 2 | 🟢 Complete |
 | M3 — Collection Pipeline + Anomaly Detection | Day 3 | 🟢 Complete |
-| M4 — Dashboard v1 + Agent Tools | Day 4 | ⚪ Not Started |
+| M4 — Dashboard v1 + Agent Tools | Day 4 | 🟢 Complete |
 | M5 — Copilot Agent Live | Day 5 | ⚪ Not Started |
 | M6 — Closed-Loop Remediation + Audit Trail | Day 6 | ⚪ Not Started |
 | M7 — Deployed Demo-Ready MVP | Day 7 | ⚪ Not Started |
@@ -94,13 +95,13 @@ Status legend: ⚪ Not Started · 🟡 In Progress · 🟢 Complete · 🔴 Bloc
 - **Goal:** Visual dashboard live; agent tools built and unit-tested standalone.
 - **Deliverables:** `frontend/` scaffold, dashboard components, `agents/tools/`.
 - **Tasks:**
-  - [ ] `frontend/` Vite + React scaffold
-  - [ ] `components/dashboard/` node grid + anomaly timeline
-  - [ ] `agents/tools/prometheus.py`
-  - [ ] `agents/tools/node_state.py`
-  - [ ] `agents/tools/kubectl.py` (kind/minikube target)
-  - [ ] kind/minikube cluster provisioned
-  - [ ] Tool unit tests
+  - [x] `frontend/` Vite + React scaffold
+  - [x] `components/dashboard/` node grid + anomaly timeline
+  - [x] `agents/tools/prometheus.py`
+  - [x] `agents/tools/node_state.py`
+  - [x] `agents/tools/kubectl.py` (kind/minikube target)
+  - [x] kind/minikube cluster provisioned
+  - [x] Tool unit tests
 - **Estimated Duration:** 1 day
 - **Dependencies:** Day 3
 - **DoD:** Dashboard updates within 5s of fault injection; each tool has a passing unit test.
