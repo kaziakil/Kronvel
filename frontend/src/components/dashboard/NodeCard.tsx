@@ -23,6 +23,9 @@ export function NodeCard({ node }: { node: NodeState }) {
             ? `⚠ ${audit.error ?? audit.policy_reason}`
             : `ℹ ${action} simulated (dry-run)`,
       )
+      setTimeout(() => {
+        setLastResult(null)
+      }, 5000)
     } catch (err) {
       setLastResult(`✕ ${(err as Error).message}`)
     } finally {

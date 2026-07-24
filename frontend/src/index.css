@@ -427,27 +427,21 @@ body {
 
 .audit-item {
   display: grid;
-
   grid-template-columns:
-    90px
-    100px
-    80px
-    70px
-    90px
-    1fr;
+    90px   /* action */
+    100px  /* node */
+    120px  /* requested by */
+    80px   /* decision */
+    70px   /* mode */
+    90px   /* executed */
+    1fr;   /* time */
 
   gap: 10px;
-
   align-items: center;
-
   padding: 6px 12px;
-
   background: var(--bg);
-
   border-radius: 4px;
-
   font-size: 0.8rem;
-
   border-left: 3px solid var(--unknown);
 }
 

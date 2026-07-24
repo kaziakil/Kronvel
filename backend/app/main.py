@@ -89,6 +89,18 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
             )
             kubectl_tool = None
 
+
+        policy_gate = PolicyGate()
+
+        audit_repo = PostgresActionAuditRepository(pg_pool)
+
+        app.state.remediation_service = RemediationService(
+            policy_gate=policy_gate,
+            kubectl_tool=kubectl_tool,
+            audit_repo=audit_repo,
+            node_repo=node_repo,
+        )
+
         # # Ensure every demo starts with the Kubernetes node schedulable.
         # if kubectl_tool is not None:
         #     try:
@@ -109,7 +121,9 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
             anomaly_repo=anomaly_repo,
             node_repo=node_repo,
             node_hot_state=node_hot_state,
-            kubectl_tool=kubectl_tool,
+            # kubectl_tool=kubectl_tool,
+            remediation_service=app.state.remediation_service,
+
         )
 
         app.state.anomaly_service = anomaly_service
@@ -133,16 +147,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         #     )
         #     kubectl_tool = None
 
-        policy_gate = PolicyGate()
 
-        audit_repo = PostgresActionAuditRepository(pg_pool)
-
-        app.state.remediation_service = RemediationService(
-            policy_gate=policy_gate,
-            kubectl_tool=kubectl_tool,
-            audit_repo=audit_repo,
-            node_repo=node_repo,
-        )
 
         llm_provider = LLMProvider()
 

@@ -20,6 +20,8 @@ from shared.schemas.anomaly import (
 )
 from shared.schemas.node import GPUMetric, NodeHealthStatus, NodeState
 from app.agents.tools.kubectl import KubectlTool
+from app.services.remediation_service import RemediationService
+
 
 logger = logging.getLogger("kronvel.services.anomaly")
 
@@ -32,7 +34,9 @@ class AnomalyService:
         anomaly_repo: PostgresAnomalyRepository,
         node_repo: PostgresNodeRepository,
         node_hot_state: RedisRepository[NodeState],
-        kubectl_tool: KubectlTool,
+        # kubectl_tool: KubectlTool,
+        remediation_service: RemediationService,
+
 
     ):
         self._collector = collector
@@ -40,7 +44,8 @@ class AnomalyService:
         self._anomaly_repo = anomaly_repo
         self._node_repo = node_repo
         self._node_hot_state = node_hot_state
-        self._kubectl_tool = kubectl_tool
+        # self._kubectl_tool = kubectl_tool
+        self._remediation_service = remediation_service
 
     async def run_collection_cycle(self) -> list[Anomaly]:
         try:
@@ -82,15 +87,44 @@ class AnomalyService:
             else:
                 health = NodeHealthStatus.HEALTHY
 
+
+            is_cordoned = await self._node_repo.is_cordoned(node)
             node_state = NodeState(
                 node=node,
                 gpu_count=len(gpu_metrics),
                 health_status=health,
                 # cordoned=False,  # Temporary; we'll populate this from Kubernetes later.
                 # cordoned=await self._kubectl_tool.is_cordoned(node),
-                cordoned=await self._node_repo.is_cordoned(node),
+                cordoned=is_cordoned,
                 gpus=gpu_metrics,
             )
+
+            if (
+                is_cordoned
+                and health == NodeHealthStatus.HEALTHY
+                and max(g.temperature_celsius for g in gpu_metrics) < 65
+            ):
+                try:
+                    audit = await self._remediation_service.execute(
+                        action="uncordon",
+                        node=node,
+                        dry_run=False,
+                        requested_by="auto-recovery",
+                    )
+
+                    if audit.executed:
+                        node_state.cordoned = False
+
+                    logger.info(
+                        "Automatically uncordoned %s after recovery.",
+                        node,
+                    )
+
+                except Exception:
+                    logger.exception(
+                        "Failed to auto-uncordon %s",
+                        node,
+                    )
 
             try:
                 await self._node_hot_state.save(node, node_state)
