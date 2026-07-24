@@ -20,6 +20,7 @@ export interface NodeState {
   node: string
   gpu_count: number
   health_status: NodeHealthStatus
+  cordoned: boolean
   gpus: GPUMetric[]
   updated_at: string
 }
@@ -36,4 +37,19 @@ export interface Anomaly {
   threshold: number
   description: string
   detected_at: string
+}
+
+export interface ActionAudit {
+  id: string
+  action: string
+  node: string
+  requested_by: string
+  dry_run: boolean
+  policy_decision: string
+  policy_risk_level: string
+  policy_reason: string
+  executed: boolean
+  result: Record<string, unknown> | null
+  error: string | null
+  created_at: string
 }

@@ -11,6 +11,10 @@ from app.repositories.postgres_repository import (
 from app.services.anomaly_service import AnomalyService
 from app.services.copilot_service import CopilotService
 
+from app.services.remediation_service import RemediationService
+
+from app.services.scheduler_service import SchedulerService
+
 
 def get_redis_client(request: Request) -> aioredis.Redis:
     return request.app.state.redis_client
@@ -34,4 +38,12 @@ def get_anomaly_service(request: Request) -> AnomalyService:
 
 def get_copilot_service(request: Request) -> CopilotService:
     return request.app.state.copilot_service
+
+
+def get_remediation_service(request: Request) -> RemediationService:
+    return request.app.state.remediation_service
+
+
+def get_scheduler_service(request: Request) -> SchedulerService:
+    return request.app.state.scheduler_service
 

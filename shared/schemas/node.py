@@ -91,6 +91,12 @@ class NodeState(BaseModel):
         default=NodeHealthStatus.UNKNOWN,
         description="Overall node health status",
     )
+
+    cordoned: bool = Field(
+    default=False,
+    description="Whether the Kubernetes node is cordoned (SchedulingDisabled).",
+    )
+
     gpus: list[GPUMetric] = Field(
         default_factory=list,
         description="Telemetry snapshots for each GPU",

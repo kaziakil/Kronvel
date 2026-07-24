@@ -50,6 +50,7 @@ class RollingWindow:
 
         mean = statistics.fmean(window)
         stdev = statistics.pstdev(window)
+        stdev = max(stdev, 1.0)  # floor: don't let a tight cluster inflate z-score artificially
 
         if stdev == 0:
             return 0.0

@@ -19,6 +19,7 @@ from shared.schemas.anomaly import (
     AnomalySeverity
 )
 from shared.schemas.node import GPUMetric, NodeHealthStatus, NodeState
+from app.agents.tools.kubectl import KubectlTool
 
 logger = logging.getLogger("kronvel.services.anomaly")
 
@@ -31,12 +32,15 @@ class AnomalyService:
         anomaly_repo: PostgresAnomalyRepository,
         node_repo: PostgresNodeRepository,
         node_hot_state: RedisRepository[NodeState],
+        kubectl_tool: KubectlTool,
+
     ):
         self._collector = collector
         self._detector = detector
         self._anomaly_repo = anomaly_repo
         self._node_repo = node_repo
         self._node_hot_state = node_hot_state
+        self._kubectl_tool = kubectl_tool
 
     async def run_collection_cycle(self) -> list[Anomaly]:
         try:
@@ -82,6 +86,9 @@ class AnomalyService:
                 node=node,
                 gpu_count=len(gpu_metrics),
                 health_status=health,
+                # cordoned=False,  # Temporary; we'll populate this from Kubernetes later.
+                # cordoned=await self._kubectl_tool.is_cordoned(node),
+                cordoned=await self._node_repo.is_cordoned(node),
                 gpus=gpu_metrics,
             )
 
