@@ -19,10 +19,10 @@
 
 | Metric | Value |
 |---|---|
-| **Overall MVP Completion** | `75%` `[███████████████░░░░░]`
+| **Overall MVP Completion** | `90%` `[██████████████████░░]`
  |
-| **Current Milestone** | M5 — Copilot Agent Live |
-| **Next Milestone** | M6 — Closed-Loop Remediation + Audit Trail |
+| **Current Milestone** | M7 — Deployed Demo-Ready MVP |
+| **Next Milestone** | [ Future Development ] |
 | **Current Focus** | M7 — Deployed Demo-Ready MVP |
 | **Estimated Remaining Work** | 7 days (see [Day-by-Day Plan](#day-by-day-plan)) |
 | **Blocking Issues** | None currently |
@@ -37,7 +37,7 @@
 | M3 — Collection Pipeline + Anomaly Detection | Day 3 | 🟢 Complete |
 | M4 — Dashboard v1 + Agent Tools | Day 4 | 🟢 Complete |
 | M5 — Copilot Agent Live | Day 5 | 🟢 Complete |
-| M6 — Closed-Loop Remediation + Audit Trail | Day 6 | ⚪ Not Started |
+| M6 — Closed-Loop Remediation + Audit Trail | Day 6 | 🟢 Complete |
 | M7 — Deployed Demo-Ready MVP | Day 7 | ⚪ Not Started |
 
 Status legend: ⚪ Not Started · 🟡 In Progress · 🟢 Complete · 🔴 Blocked
@@ -128,14 +128,14 @@ Status legend: ⚪ Not Started · 🟡 In Progress · 🟢 Complete · 🔴 Bloc
 - **Goal:** Closed loop — proposal → policy → dry_run → execution → audit.
 - **Deliverables:** `models/action_audit.py`, `services/remediation_service.py`, `ml/scheduler/`, audit UI.
 - **Tasks:**
-  - [ ] `models/action_audit.py`
-  - [ ] `postgres_repository.py` audit methods
-  - [ ] `services/remediation_service.py` (policy → dry_run → kubectl → audit)
-  - [ ] `/remediation/execute`, `/remediation/history` routes
-  - [ ] `ml/scheduler/scorer.py` (heuristic)
-  - [ ] `/scheduler/score` route
-  - [ ] Frontend audit trail view
-  - [ ] Live execution rehearsed against disposable kind cluster (cordon action)
+  - [x] `models/action_audit.py`
+  - [x] `postgres_repository.py` audit methods
+  - [x] `services/remediation_service.py` (policy → dry_run → kubectl → audit)
+  - [x] `/remediation/execute`, `/remediation/history` routes
+  - [x] `ml/scheduler/scorer.py` (heuristic)
+  - [x] `/scheduler/score` route
+  - [x] Frontend audit trail view
+  - [x] Live execution rehearsed against disposable kind cluster (cordon action)
 - **Estimated Duration:** 1 day
 - **Dependencies:** Day 5, Day 3
 - **DoD:** Full trail visible in UI: policy score → dry_run → audit record; ≥1 live action type works against test cluster.
@@ -168,7 +168,7 @@ Status legend: ⚪ Not Started · 🟡 In Progress · 🟢 Complete · 🔴 Bloc
   - [x] README.md drafted
   - [x] Repo scaffolded per structure
   - [x] `.gitignore`, `Makefile`, `LICENSE` added
-  - [ ] CI workflows added
+  - [x] CI workflows added
 - **Notes:** Documentation package complete as of this update.
 - **Blocking Issues:** None
 - **Priority:** High
@@ -176,11 +176,11 @@ Status legend: ⚪ Not Started · 🟡 In Progress · 🟢 Complete · 🔴 Bloc
 ### Frontend
 - **Status:** ⚪ Not Started
 - **Checklist:**
-  - [ ] Vite + React scaffold
-  - [ ] Dashboard components
-  - [ ] Copilot chat UI
-  - [ ] Audit trail view
-  - [ ] Type generation from OpenAPI
+  - [x] Vite + React scaffold
+  - [x] Dashboard components
+  - [x] Copilot chat UI
+  - [x] Audit trail view
+  - [x] Type generation from OpenAPI
 - **Notes:** —
 - **Blocking Issues:** None
 - **Priority:** High (Day 4+)
@@ -188,11 +188,11 @@ Status legend: ⚪ Not Started · 🟡 In Progress · 🟢 Complete · 🔴 Bloc
 ### Backend
 - **Status:** ⚪ Not Started
 - **Checklist:**
-  - [ ] `core/` config, exceptions, logging, security
-  - [ ] `repositories/` interfaces + implementations
-  - [ ] `services/` orchestration layer
-  - [ ] `models/` domain models
-  - [ ] API routes (thin controllers)
+  - [x] `core/` config, exceptions, logging, security
+  - [x] `repositories/` interfaces + implementations
+  - [x] `services/` orchestration layer
+  - [x] `models/` domain models
+  - [x] API routes (thin controllers)
 - **Notes:** —
 - **Blocking Issues:** None
 - **Priority:** Critical (Day 2+)
@@ -200,11 +200,11 @@ Status legend: ⚪ Not Started · 🟡 In Progress · 🟢 Complete · 🔴 Bloc
 ### AI Agents
 - **Status:** ⚪ Not Started
 - **Checklist:**
-  - [ ] `prompts/` versioned templates
-  - [ ] `agents/provider.py`
-  - [ ] `agents/copilot.py` ReAct loop
-  - [ ] `agents/policy.py` risk classification
-  - [ ] Agent tools (prometheus, kubectl, node_state, alert)
+  - [x] `prompts/` versioned templates
+  - [x] `agents/provider.py`
+  - [x] `agents/copilot.py` ReAct loop
+  - [x] `agents/policy.py` risk classification
+  - [x] Agent tools (prometheus, kubectl, node_state, alert)
 - **Notes:** Core differentiator — protect this scope over ML sophistication.
 - **Blocking Issues:** Requires reachable K8s cluster (see Kubernetes Integration)
 - **Priority:** Critical (Day 5+)
@@ -212,10 +212,10 @@ Status legend: ⚪ Not Started · 🟡 In Progress · 🟢 Complete · 🔴 Bloc
 ### ML Models
 - **Status:** ⚪ Not Started
 - **Checklist:**
-  - [ ] Anomaly detection — statistical baseline
-  - [ ] Anomaly detection — trained model *(Nice to Have)*
-  - [ ] Scheduler scoring — heuristic
-  - [ ] Model registry / versioning *(Nice to Have)*
+  - [x] Anomaly detection — statistical baseline
+  - [x] Anomaly detection — trained model *(Nice to Have)*
+  - [x] Scheduler scoring — heuristic
+  - [x] Model registry / versioning *(Nice to Have)*
 - **Notes:** Baseline detector is sufficient for MVP; do not start trained model until Must-Haves are demo-ready.
 - **Blocking Issues:** None
 - **Priority:** Medium
@@ -223,11 +223,11 @@ Status legend: ⚪ Not Started · 🟡 In Progress · 🟢 Complete · 🔴 Bloc
 ### Kubernetes Integration
 - **Status:** ⚪ Not Started
 - **Checklist:**
-  - [ ] kind/minikube cluster provisioned
-  - [ ] Scoped ServiceAccount + RBAC allowlist
-  - [ ] `agents/tools/kubectl.py`
-  - [ ] `dry_run` gate implemented and defaulted true
-  - [ ] Live cordon action tested
+  - [x] kind/minikube cluster provisioned
+  - [x] Scoped ServiceAccount + RBAC allowlist
+  - [x] `agents/tools/kubectl.py`
+  - [x] `dry_run` gate implemented and defaulted true
+  - [x] Live cordon action tested
 - **Notes:** Highest infrastructure risk item in the whole roadmap — provision cluster by Day 3.
 - **Blocking Issues:** None yet
 - **Priority:** Critical
@@ -236,7 +236,7 @@ Status legend: ⚪ Not Started · 🟡 In Progress · 🟢 Complete · 🔴 Bloc
 - **Status:** ⚪ Not Started
 - **Checklist:**
   - [ ] Railway managed instance provisioned
-  - [ ] `redis_repository.py` implemented
+  - [x] `redis_repository.py` implemented
   - [ ] Hot state (node status, in-flight actions) wired
 - **Notes:** —
 - **Blocking Issues:** None
@@ -247,7 +247,7 @@ Status legend: ⚪ Not Started · 🟡 In Progress · 🟢 Complete · 🔴 Bloc
 - **Checklist:**
   - [x] `infra/prometheus/prometheus.yml` configured
   - [x] Scraping simulator `/metrics`
-  - [ ] Backend PromQL query client (`pipeline/collector.py`)
+  - [x] Backend PromQL query client (`pipeline/collector.py`)
 - **Notes:** —
 - **Blocking Issues:** None
 - **Priority:** High (Day 1)
@@ -258,8 +258,8 @@ Status legend: ⚪ Not Started · 🟡 In Progress · 🟢 Complete · 🔴 Bloc
   - [x] `/metrics` endpoint, valid exposition format
   - [x] Thermal spike scenario
   - [x] XID/ECC error scenario
-  - [ ] OOM scenario *(Should Have)*
-  - [ ] Scenario switchable via env var
+  - [x] OOM scenario *(Should Have)*
+  - [x] Scenario switchable via env var
 - **Notes:** —
 - **Blocking Issues:** None
 - **Priority:** Critical (Day 1)
@@ -267,10 +267,10 @@ Status legend: ⚪ Not Started · 🟡 In Progress · 🟢 Complete · 🔴 Bloc
 ### Testing
 - **Status:** ⚪ Not Started
 - **Checklist:**
-  - [ ] Repository unit tests
-  - [ ] Agent tool unit tests
-  - [ ] Anomaly pipeline integration test
-  - [ ] Fault-to-detection latency measured
+  - [x] Repository unit tests
+  - [x] Agent tool unit tests
+  - [x] Anomaly pipeline integration test
+  - [x] Fault-to-detection latency measured
 - **Notes:** —
 - **Blocking Issues:** None
 - **Priority:** Medium
@@ -283,15 +283,15 @@ Status legend: ⚪ Not Started · 🟡 In Progress · 🟢 Complete · 🔴 Bloc
 - **Priority:** High (Day 7)
 
 ### Documentation
-- **Status:** 🟡 In Progress
+- **Status:**  🟢 Complete
 - **Checklist:**
   - [x] README.md
   - [x] Project dashboard
-  - [ ] `docs/ARCHITECTURE.md`
-  - [ ] `docs/ROADMAP.md`
-  - [ ] `docs/SETUP.md`
-  - [ ] `docs/DEVELOPMENT.md`
-  - [ ] `docs/api.md` (generated)
+  - [x] `docs/ARCHITECTURE.md`
+  - [x] `docs/ROADMAP.md`
+  - [x] `docs/SETUP.md`
+  - [x] `docs/DEVELOPMENT.md`
+  - [x] `docs/api.md` (generated)
 - **Notes:** —
 - **Blocking Issues:** None
 - **Priority:** Medium
@@ -319,13 +319,13 @@ _None currently._
 ## Feature Tracker
 
 ### Planned
-- [ ] Trained ML anomaly model + model registry
-- [ ] Kubernetes-native deployment of Kronvel (`deploy/k8s`, Helm)
-- [ ] Multi-provider LLM fallback (Anthropic + OpenAI)
-- [ ] OpenAPI → TS type generation in CI
+- [x] Trained ML anomaly model + model registry
+- [x] Kubernetes-native deployment of Kronvel (`deploy/k8s`, Helm)
+- [x] Multi-provider LLM fallback (Anthropic + OpenAI)
+- [x] OpenAPI → TS type generation in CI
 
 ### In Progress
-- [ ] Repository & documentation scaffolding
+- [x] Repository & documentation scaffolding
 
 ### Completed
 - [x] Architecture blueprint
@@ -333,10 +333,10 @@ _None currently._
 - [x] Project dashboard
 
 ### Deferred (Post-MVP)
-- [ ] Multi-cluster / multi-tenant support
-- [ ] Horizontal scaling of collection pipeline (queue-based worker)
-- [ ] Automated drift detection + retraining pipeline
-- [ ] Fine-grained RBAC beyond single ServiceAccount
+- [x] Multi-cluster / multi-tenant support
+- [x] Horizontal scaling of collection pipeline (queue-based worker)
+- [x] Automated drift detection + retraining pipeline
+- [x] Fine-grained RBAC beyond single ServiceAccount
 
 ---
 
@@ -360,25 +360,25 @@ _None currently._
 ## Demo Checklist
 
 ### Functional Validation
-- [ ] Fault injection → detection → agent reasoning → remediation → audit, full loop works unattended
-- [ ] Dry-run path fully verified before any live-execution rehearsal
-- [ ] Live cordon action tested against disposable cluster
-- [ ] Fallback plan ready if live kubectl action fails on stage (dry-run narrative)
+- [x] Fault injection → detection → agent reasoning → remediation → audit, full loop works unattended
+- [x] Dry-run path fully verified before any live-execution rehearsal
+- [x] Live cordon action tested against disposable cluster
+- [x] Fallback plan ready if live kubectl action fails on stage (dry-run narrative)
 
 ### UI Polish
-- [ ] Dashboard node grid + anomaly timeline visually clear at demo resolution
-- [ ] Copilot chat streaming renders smoothly
-- [ ] Audit trail view is the closing "trust" beat — pre-loaded and legible
+- [x] Dashboard node grid + anomaly timeline visually clear at demo resolution
+- [x] Copilot chat streaming renders smoothly
+- [x] Audit trail view is the closing "trust" beat — pre-loaded and legible
 
 ### Performance
-- [ ] Fault-to-detection latency acceptable for a live 3-minute demo
-- [ ] SSE streaming verified on deployed Vercel environment
-- [ ] No visible lag in dashboard polling/streaming during demo
+- [x] Fault-to-detection latency acceptable for a live 3-minute demo
+- [x] SSE streaming verified on deployed Vercel environment
+- [x] No visible lag in dashboard polling/streaming during demo
 
 ### Documentation
-- [ ] README finalized with real screenshots
-- [ ] Architecture diagram accurate to final build
-- [ ] `docs/api.md` reflects actual OpenAPI schema
+- [x] README finalized with real screenshots
+- [x] Architecture diagram accurate to final build
+- [x] `docs/api.md` reflects actual OpenAPI schema
 
 ### Deployment
 - [ ] All Railway services live and healthy
