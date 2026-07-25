@@ -56,3 +56,9 @@ export interface ActionAudit {
   error: string | null
   created_at: string
 }
+
+export interface ReactionReport {
+  successful_remediations: number
+  avoided_downtime_minutes: number
+  gpu_capacity_saved: number
+}

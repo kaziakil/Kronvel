@@ -6,7 +6,7 @@ from typing import AsyncIterator
 import redis.asyncio as aioredis
 from fastapi import FastAPI
 
-from app.api.routes import anomaly, copilot, health, remediation, scheduler
+from app.api.routes import anomaly, copilot, health, remediation, scheduler, reaction_report
 
 import logging
 
@@ -39,6 +39,7 @@ from app.services.scheduler_service import SchedulerService
 from app.services.remediation_service import RemediationService
 from app.services.repeat_guard_service import RepeatGuard
 from app.services.recovery_service import RecoveryScoreService
+from app.services.reaction_report_service import ReactionReportService
 from shared.schemas.node import NodeState
 
 
@@ -101,6 +102,10 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         recovery_service = RecoveryScoreService()
 
         audit_repo = PostgresActionAuditRepository(pg_pool)
+
+        app.state.reaction_report_service = ReactionReportService(
+            audit_repo=audit_repo,
+        )
 
         app.state.remediation_service = RemediationService(
             policy_gate=policy_gate,
@@ -214,6 +219,7 @@ app.include_router(health.router)
 app.include_router(anomaly.router)
 app.include_router(copilot.router)
 app.include_router(remediation.router)
+app.include_router(reaction_report.router)
 app.include_router(scheduler.router)
 
 

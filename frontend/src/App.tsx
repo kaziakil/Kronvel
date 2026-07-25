@@ -2,6 +2,7 @@ import { NodeGrid } from "./components/dashboard/NodeGrid"
 import { AnomalyTimeline } from "./components/dashboard/AnomalyTimeline"
 import { AuditTrail } from "./components/dashboard/AuditTrail"
 import { CopilotChat } from "./components/copilot/CopilotChat"
+import { ReactionReport } from "./components/dashboard/ReactionReport"
 
 export default function App() {
   return (
@@ -40,7 +41,7 @@ export default function App() {
       <CopilotChat />
       <AnomalyTimeline />
       <AuditTrail />
-      
+      <ReactionReport />
     </div>
   )
 }

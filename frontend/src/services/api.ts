@@ -1,6 +1,12 @@
-import type { Anomaly, NodeState } from "../types/api"
-import type { ActionAudit } from "../types/api"
+// import type { Anomaly, NodeState } from "../types/api"
+// import type { ActionAudit } from "../types/api"
 
+import type {
+  Anomaly,
+  NodeState,
+  ActionAudit,
+  ReactionReport,
+} from "../types/api"
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:8000"
 
@@ -37,5 +43,10 @@ export async function getRemediationHistory(node?: string): Promise<ActionAudit[
   if (node) url.searchParams.set("node", node)
   const response = await fetch(url.toString())
   return handleResponse<ActionAudit[]>(response)
+}
+
+export async function getReactionReport(): Promise<ReactionReport> {
+  const response = await fetch(`${API_BASE_URL}/reaction-report`)
+  return handleResponse<ReactionReport>(response)
 }
 
