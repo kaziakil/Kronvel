@@ -30,11 +30,14 @@ class RemediationService:
         kubectl_tool: KubectlTool | None,
         audit_repo: PostgresActionAuditRepository,
         node_repo: PostgresNodeRepository,
+        repeat_guard,
+
     ):
         self._policy_gate = policy_gate
         self._kubectl_tool = kubectl_tool
         self._audit_repo = audit_repo
         self._node_repo = node_repo
+        self._repeat_guard = repeat_guard
         self._settings = get_settings()
 
 
@@ -78,6 +81,36 @@ class RemediationService:
         if decision == PolicyDecision.BLOCK:
             await self._safe_save(audit_id, audit)
             raise ActionBlockedError(reason)
+
+        if action == "cordon":
+
+            guard = self._repeat_guard.check(
+                node=node,
+                action=action,
+            )
+
+            if not guard["allowed"]:
+                audit.error = (
+                    "Repeat guard blocked remediation. "
+                    f"Attempts={guard['attempts']}/"
+                    f"{guard['limit']}. "
+                    "Human review required."
+                )
+
+                audit.result = {
+                    "status": "blocked",
+                    "reason": "repeat_guard_triggered",
+                    "attempts": guard["attempts"],
+                    "limit": guard["limit"],
+                    "requires_human_review": True,
+                }
+
+                await self._safe_save(
+                    audit_id,
+                    audit,
+                )
+
+                return audit
 
         if self._kubectl_tool is None:
             audit.error = (

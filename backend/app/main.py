@@ -37,6 +37,7 @@ from app.repositories.redis_repository import RedisRepository
 from app.services.anomaly_service import AnomalyService
 from app.services.scheduler_service import SchedulerService
 from app.services.remediation_service import RemediationService
+from app.services.repeat_guard_service import RepeatGuard
 from shared.schemas.node import NodeState
 
 
@@ -92,6 +93,12 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
         policy_gate = PolicyGate()
 
+        repeat_guard = RepeatGuard(
+            max_attempts=3,
+            window_minutes=30,
+        )
+
+
         audit_repo = PostgresActionAuditRepository(pg_pool)
 
         app.state.remediation_service = RemediationService(
@@ -99,6 +106,8 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
             kubectl_tool=kubectl_tool,
             audit_repo=audit_repo,
             node_repo=node_repo,
+            repeat_guard=repeat_guard,
+
         )
 
         # # Ensure every demo starts with the Kubernetes node schedulable.
