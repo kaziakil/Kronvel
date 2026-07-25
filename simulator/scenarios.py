@@ -113,7 +113,7 @@ class GPUState:
         """Inject a sustained thermal anomaly."""
 
         self.temp = _clamp(
-            self.temp + random.uniform(1.0, 2.5),
+            self.temp + random.uniform(1.0, 5.5),
             35.0,
             98.0,
         )
