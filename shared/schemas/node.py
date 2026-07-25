@@ -91,6 +91,12 @@ class NodeState(BaseModel):
         default=NodeHealthStatus.UNKNOWN,
         description="Overall node health status",
     )
+    recovery_score: int = Field(
+    default=100,
+    ge=0,
+    le=100,
+    description="Gradual recovery confidence score (0-100).",
+    )
 
     cordoned: bool = Field(
     default=False,

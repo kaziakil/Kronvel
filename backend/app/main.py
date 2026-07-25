@@ -38,6 +38,7 @@ from app.services.anomaly_service import AnomalyService
 from app.services.scheduler_service import SchedulerService
 from app.services.remediation_service import RemediationService
 from app.services.repeat_guard_service import RepeatGuard
+from app.services.recovery_service import RecoveryScoreService
 from shared.schemas.node import NodeState
 
 
@@ -97,7 +98,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
             max_attempts=3,
             window_minutes=30,
         )
-
+        recovery_service = RecoveryScoreService()
 
         audit_repo = PostgresActionAuditRepository(pg_pool)
 
@@ -109,6 +110,8 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
             repeat_guard=repeat_guard,
 
         )
+
+        app.state.recovery_service = recovery_service
 
         # # Ensure every demo starts with the Kubernetes node schedulable.
         # if kubectl_tool is not None:
@@ -132,6 +135,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
             node_hot_state=node_hot_state,
             # kubectl_tool=kubectl_tool,
             remediation_service=app.state.remediation_service,
+            recovery_service=recovery_service,
 
         )
 

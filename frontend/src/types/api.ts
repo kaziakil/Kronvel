@@ -20,6 +20,9 @@ export interface NodeState {
   node: string
   gpu_count: number
   health_status: NodeHealthStatus
+
+  recovery_score: number
+
   cordoned: boolean
   gpus: GPUMetric[]
   updated_at: string

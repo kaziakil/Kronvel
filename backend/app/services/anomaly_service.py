@@ -21,6 +21,7 @@ from shared.schemas.anomaly import (
 from shared.schemas.node import GPUMetric, NodeHealthStatus, NodeState
 from app.agents.tools.kubectl import KubectlTool
 from app.services.remediation_service import RemediationService
+from app.services.recovery_service import RecoveryScoreService
 
 
 logger = logging.getLogger("kronvel.services.anomaly")
@@ -36,6 +37,7 @@ class AnomalyService:
         node_hot_state: RedisRepository[NodeState],
         # kubectl_tool: KubectlTool,
         remediation_service: RemediationService,
+        recovery_service: RecoveryScoreService,
 
 
     ):
@@ -46,6 +48,7 @@ class AnomalyService:
         self._node_hot_state = node_hot_state
         # self._kubectl_tool = kubectl_tool
         self._remediation_service = remediation_service
+        self._recovery_service = recovery_service
 
     async def run_collection_cycle(self) -> list[Anomaly]:
         try:
@@ -87,6 +90,11 @@ class AnomalyService:
             else:
                 health = NodeHealthStatus.HEALTHY
 
+            recovery_score = self._recovery_service.update(
+                node=node,
+                healthy=health == NodeHealthStatus.HEALTHY,
+            )
+
 
             is_cordoned = await self._node_repo.is_cordoned(node)
             node_state = NodeState(
@@ -97,6 +105,8 @@ class AnomalyService:
                 # cordoned=await self._kubectl_tool.is_cordoned(node),
                 cordoned=is_cordoned,
                 gpus=gpu_metrics,
+                recovery_score=recovery_score,
+
             )
 
             if (

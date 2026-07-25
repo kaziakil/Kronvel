@@ -84,6 +84,27 @@ export function NodeCard({ node }: { node: NodeState }) {
         </div>
       )}
 
+         {/* Recovery Score */}
+      <div className="node-card__recovery">
+        <div className="node-card__recovery-header">
+          <span>Recovery Score</span>
+          <span>{node.recovery_score}%</span>
+        </div>
+
+        <div className="node-card__recovery-bar">
+          <div
+            className="node-card__recovery-fill"
+            style={{ width: `${node.recovery_score}%` }}
+          />
+        </div>
+
+        <div className="node-card__recovery-status">
+          {node.recovery_score === 100
+            ? "Recovered"
+            : "Recovering..."}
+        </div>
+      </div>
+
       <hr className="node-card__divider" />
 
       {/* Actions */}
